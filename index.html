@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RM Syiah Kuala</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #222;
+        scroll-behavior: smooth;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 60px;
+        z-index: 1000;
+        transition: 0.3s;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111;
+      }
+
+      nav a {
+        margin: 0 20px;
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #d4a017;
+      }
+
+      .hero {
+        height: 100vh;
+        background: url("son.jpg")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+      }
+
+      .hero-content h2 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .btn-primary {
+        padding: 12px 28px;
+        background: #d4a017;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .btn-primary:hover {
+        background: #b98b0f;
+      }
+
+      section {
+        padding: 100px 80px;
+        text-align: center;
+      }
+
+      section h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+      }
+
+      section h2::after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background: #d4a017;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .menu-item {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .menu-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .menu-item h3 {
+        margin: 20px 0 10px;
+        color: #222;
+      }
+
+      .menu-item p {
+        color: #555;
+        font-size: 0.95rem;
+        padding: 0 20px 20px;
+      }
+
+      .contact form {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      input,
+      textarea {
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 1rem;
+        width: 100%;
+      }
+
+      button {
+        background: #d4a017;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #b98b0f;
+      }
+
+      footer {
+        background: #111;
+        color: #fff;
+        text-align: center;
+        padding: 30px;
+        font-size: 0.9rem;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      [data-animate] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.6s ease;
+      }
+
+      [data-animate].visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .social-icons img {
+        margin: 10px;
+        transition: transform 0.3s;
+      }
+
+      .social-icons img:hover {
+        transform: scale(1.1);
+      }
+
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #25d366;
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .btn-whatsapp:hover {
+        background-color: #1ebe5b;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(37, 211, 102, 0.6);
+      }
+
+      .btn-whatsapp i {
+        font-size: 20px;
+      }
+
+      .location-section {
+        text-align: center;
+        margin-top: 60px;
+        padding: 40px 20px;
+        background-color: #f9f9f9;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .location-section h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .location-section p {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Rumah Makan Syiah kuala</h1>
+      <nav>
+        <a href="#home">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content" data-animate>
+        <h2>Hidangan Tradisional Masakan Khas Aceh</h2>
+        <p>Piyoh syara meutuwah.</p>
+        <a href="#menu" class="btn-primary">Lihat Menu</a>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 data-animate>Menu Favorit Kami</h2>
+      <div class="menu">
+        <div class="menu-item" data-animate>
+          <img src="gulai.jpg" alt="Kari Kambing  " />
+          <h3>Kari Kambing Khas Aceh</h3>
+          <p>
+            Kuah Kambing Khas Aceh adalah salah satu hidangan tradisional yang
+            sangat terkenal di Aceh, terutama di daerah Banda Aceh dan
+            sekitarnya. Masakan ini memiliki cita rasa yang kuat, kaya rempah,
+            dan aroma khas yang menggugah selera.
+          </p>
+        </div>
+        <div class="menu-item" data-animate>
+          <img src="ikan.jpg" alt="Ikan bakar" />
+          <h3>Ikan Bakar</h3>
+          <p>
+            Ikan bakar lembut yang dipanggang sempurna, diselimuti bumbu rempah
+            khas Aceh yang kaya rasa dan aroma.
+          </p>
+        </div>
+        <div class="menu-item" data-animate>
+          <img src="kepalaikan.jpg" alt="Kepala Ikan Bandeng" />
+          <h3>Kepala Ikan Bandeng</h3>
+          <p>
+            Nikmati kelezatan kepala ikan bandeng yang dimasak dengan
+            rempah-rempah pilihan khas Aceh. Kuahnya kental dan gurih, berpadu
+            sempurna dengan lembutnya daging kepala bandeng yang kaya rasa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 data-animate>Tentang Kami</h2>
+      <p data-animate style="max-width: 700px; margin: 20px auto; color: #555">
+        Rumah Makan Syiah kuala berdiri sejak 1989 dengan komitmen menghadirkan
+        hidangan berkualitas. Kami menyediakan masakan khas aceh, menciptakan
+        pengalaman makan yang tak terlupakan.
+      </p>
+    </section>
+
+    <section id="contact" class="contact">
+  <h2 data-animate>Hubungi Kami</h2>
+  <div class="whatsapp-contact">
+    <a href="https://wa.me/628979000443" class="btn-whatsapp" target="_blank">
+      <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+    </a>
+  </div>
+
+  <div class="location-section">
+    <h2>Lokasi Kami</h2>
+    <p>
+      Jl. Teuku Iskandar, Ceurih, Kec. Ulee Kareng, Kota Banda Aceh, Aceh
+      24451
+  </div>
+</section>
+
+
+    <footer>
+      <p>&copy; 2025 RM Syiah Kuala. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document
+        .querySelectorAll("[data-animate]")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
